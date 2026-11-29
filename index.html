@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sonder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow reveal">The Dictionary of Obscure Sorrows</p><br>
+    <h1 class="reveal">Sonder</h1>
+    <blockquote class="definition reveal">
+      “The profound realization that every random stranger we pass is living a life as vivid, complex and emotionally deep as our own.”
+      <cite>— John Koenig</cite>
+    </blockquote>
+    <p class="lead reveal">This site is one crowd. Choose a person in the photo to read what they are thinking. Each person shares a moment with someone nearby, and you can read that person too.</p>
+  </header>
+
+  <main class="stage">
+    <figure class="crowd-frame reveal">
+      <div class="crowd">
+        <img src="images/crowd.jpg" alt="A crowded scene with six people circled; each circle links to that person's thoughts.">
+        <a class="spot" style="left:22%;top:58%" href="mara.html" aria-label="Mara"><span>Mara</span></a>
+        <a class="spot" style="left:36%;top:52%" href="dev.html" aria-label="Dev"><span>Devon</span></a>
+        <a class="spot" style="left:52%;top:62%" href="jonah.html" aria-label="Jonah"><span>Jayden</span></a>
+        <a class="spot" style="left:61%;top:55%" href="priya.html" aria-label="Priya"><span>Priya</span></a>
+        <a class="spot" style="left:74%;top:60%" href="lena.html" aria-label="Lena"><span>Annie</span></a>
+        <a class="spot" style="left:84%;top:50%" href="walt.html" aria-label="Walt"><span>Walt</span></a>
+      </div>
+    </figure>
+
+    <div class="intro reveal">
+      <p>When you have read everyone, head to the conclusion.</p>
+      <a class="btn" href="conclusion.html">Go to the Conclusion &rarr;</a>
+    </div>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 80, 320)}ms`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

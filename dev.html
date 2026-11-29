@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Devon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow reveal">Gate B14, Airport</p><br>
+    <h1 class="reveal">Devon</h1><br>
+    <p class="scene reveal">Gate B14, the airport. <br>Three days until Devon's best friend's wedding and he hasn't finished writting his toast yet.</p>
+<p class="thought reveal">The toast is open on my phone. I can&#x27;t get past the second line, so I&#x27;m mouthing it to myself, over and over.</p>
+<p class="thought reveal">I stare off into space thinking and rethinking. My eyes drift up and stop on the woman across the aisle.</p>
+<p class="thought reveal">She glances at me, grabs her bag, and moves to a seat by the window.</p>
+<p class="thought reveal">Oh no. I was staring right at her. Did I just make her uncomfortable?</p>
+<p class="action reveal">He wants to say sorry, but she&#x27;s already gone. He goes back to the second line.</p>
+
+    <footer class="bottom-nav reveal">
+      <a class="btn" href="mara.html">See the same moment from Mara&#x27;s side &rarr;</a>
+      <div class="nav-row">
+        <a class="btn btn-secondary" href="index.html">&larr; Back to the crowd</a>
+        <a class="btn btn-secondary" href="conclusion.html">Conclusion</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 80, 320)}ms`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Conclusion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow reveal">Sonder</p><br>
+    <h1 class="reveal">Six people &amp; <br> three misreadings</h1><br>
+
+    <div class="pair reveal">
+      <h2>Mara and Devon</h2>
+      <p>Mara moved seats because she thought Devon was annoyed, but he was rehearsing a toast.</p>
+      <div class="nav-row">
+        <a class="btn btn-secondary" href="mara.html">Mara</a>
+        <a class="btn btn-secondary" href="dev.html">Devon</a>
+      </div>
+    </div>
+
+    <div class="pair reveal">
+      <h2>Jayden and Priya</h2>
+      <p>Jayden assumed that Priya was ignoring him, but Priya was just reading an email and never saw him.</p>
+      <div class="nav-row">
+        <a class="btn btn-secondary" href="jonah.html">Jayden</a>
+        <a class="btn btn-secondary" href="priya.html">Priya</a>
+      </div>
+    </div>
+
+    <div class="pair reveal">
+      <h2>Annie and Walt</h2>
+      <p>Annie heard humming and took it as mockery, but Walt was just on his way to a recital.</p>
+      <div class="nav-row">
+        <a class="btn btn-secondary" href="lena.html">Annie</a>
+        <a class="btn btn-secondary" href="walt.html">Walt</a>
+      </div>
+    </div>
+
+    <section class="takeaway reveal" aria-label="Key takeaway">
+      <p><strong>Nobody in these moments could see what the other person was carrying. But you could, because you read both sides.</strong></p>
+    </section>
+
+    <footer class="bottom-nav reveal">
+      <div class="nav-row">
+        <a class="btn" href="index.html">&larr; Back to the crowd</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 80, 320)}ms`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
